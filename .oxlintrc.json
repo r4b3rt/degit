@@ -1,0 +1,59 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"jsPlugins": [
+		"eslint-plugin-security",
+		"./scripts/oxlint-test-guidelines.js",
+		"./scripts/oxlint-repo-guidelines.js"
+	],
+	"plugins": ["import", "node", "promise", "vitest"],
+	"options": { "denyWarnings": true },
+	"rules": {
+		"security/detect-bidi-characters": "error",
+		"security/detect-buffer-noassert": "error",
+		"security/detect-child-process": "error",
+		"security/detect-disable-mustache-escape": "error",
+		"security/detect-eval-with-expression": "error",
+		"security/detect-new-buffer": "error",
+		"security/detect-no-csrf-before-method-override": "error",
+		"security/detect-non-literal-fs-filename": "error",
+		"security/detect-non-literal-regexp": "error",
+		"security/detect-non-literal-require": "error",
+		"security/detect-object-injection": "error",
+		"security/detect-possible-timing-attacks": "error",
+		"security/detect-pseudoRandomBytes": "error",
+		"security/detect-unsafe-regex": "error",
+		"oxlint-repo-guidelines/no-more-docs": "error"
+	},
+	"overrides": [
+		{
+			"files": ["test/**"],
+			"rules": {
+				"oxlint-test-guidelines/file-name": "error",
+				"oxlint-test-guidelines/one-describe-per-file": "error",
+				"oxlint-test-guidelines/title-when": "error",
+				"security/detect-bidi-characters": "off",
+				"security/detect-buffer-noassert": "off",
+				"security/detect-child-process": "off",
+				"security/detect-disable-mustache-escape": "off",
+				"security/detect-eval-with-expression": "off",
+				"security/detect-new-buffer": "off",
+				"security/detect-no-csrf-before-method-override": "off",
+				"security/detect-non-literal-fs-filename": "off",
+				"security/detect-non-literal-regexp": "off",
+				"security/detect-non-literal-require": "off",
+				"security/detect-object-injection": "off",
+				"security/detect-possible-timing-attacks": "off",
+				"security/detect-pseudoRandomBytes": "off",
+				"security/detect-unsafe-regex": "off"
+			}
+		}
+	],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn",
+		"pedantic": "warn",
+		"perf": "warn",
+		"restriction": "off",
+		"style": "off"
+	}
+}
